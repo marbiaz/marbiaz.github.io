@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<base href="../" target="_top">
+<title>Marco Biazzini - Contact</title>
+<link rel="stylesheet" href="sections/section.css">
+</head>
+<body>
+          <section class="post press">
+            <header>
+              <h2 class="post-title">Contact</h2>
+            </header>
+
+            <div class="post-description">
+              <p>marbiaz[AT]gmail[DOT]com</p>
+            </div>
+          </section>
+<script>
+  // Tell the parent page how tall this section is, so the iframe fits its content.
+  (function () {
+    function send() {
+      parent.postMessage({ type: 'section-height', id: window.name, height: document.body.offsetHeight }, '*');
+    }
+    window.addEventListener('load', send);
+    window.addEventListener('resize', send);
+    if (window.ResizeObserver) { new ResizeObserver(send).observe(document.body); }
+  })();
+</script>
+</body>
+</html>

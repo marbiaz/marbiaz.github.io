@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<base href="../" target="_top">
+<title>Marco Biazzini - Home</title>
+<link rel="stylesheet" href="sections/section.css">
+</head>
+<body>
+          <section class="post">
+            <div class="post-description">
+              <p>I am a development engineer at <A href="http://www.amadeus.com" target="_blank">Amadeus S.A.S. - Sophia Antipolis</a>, France.<br>
+I worked on maintaining and improving efficient combinatorial algorithms for the company's main search engines (faring, flights and availability). <br>
+I recently moved to the AI department, to contribute in creating Agentic services for the travel industry. </p>
+
+<div class="clear"> </div>
+
+	<p>In my previous lfe as a researcher, I've always pursued novel directions by combining the theoretical work with the development of ad-hoc software prototypes
+	and experimental toolsets.<br>I participated in several international projects:
+ <ul>
+  <li>Research and development : <a href="http://www.diversify-project.eu" target="_blank">Diversify FET EU Project</a> : ecology-inspired software diversification.</li>
+  <li>Research and development : <a href="http://www.images-et-reseaux.com/en/content/p2pweb" target="_blank">P2PWeb Project</a> : a P2P-assisted CDN architecture.</li>
+  <li>Research and Development : <a href="http://www.napa-wine.eu" target="_blank">NAPA-WINE</a> EU Project.</li>
+ </ul>  </p>
+</div>
+          </section>
+<script>
+  // Tell the parent page how tall this section is, so the iframe fits its content.
+  (function () {
+    function send() {
+      parent.postMessage({ type: 'section-height', id: window.name, height: document.body.offsetHeight }, '*');
+    }
+    window.addEventListener('load', send);
+    window.addEventListener('resize', send);
+    if (window.ResizeObserver) { new ResizeObserver(send).observe(document.body); }
+  })();
+</script>
+</body>
+</html>

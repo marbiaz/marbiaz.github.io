@@ -1,0 +1,58 @@
+/* Styles for the section pages loaded in the iframes (dark theme). */
+* { box-sizing: border-box; }
+html {
+  color-scheme: dark;
+  font-family: sans-serif;
+  line-height: 1.15;
+  background-color: #181a1b;
+  color: #e8e6e3;
+}
+body { margin: 0; display: flow-root; }
+b { font-weight: bolder; }
+a { color: #5aa9dc; text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+.post { padding-bottom: 1em; }
+.post-title { font-family: 'Open Sans', Arial, sans-serif; font-size: 1.5em; margin-bottom: 0.2em; }
+h2.post-title {
+  color: #b2aba1;
+  border-bottom: 1px solid #545b5e;
+  padding-bottom: 0.6rem;
+  text-transform: uppercase;
+}
+.post-description { font-family: 'Open Sans', Arial, sans-serif; color: #d4d0ca; line-height: 1.8em; }
+.post-meta { color: #a8a095; font-size: 90%; margin: 0; }
+.software a, .publications a, .press a { font-weight: bold; }
+.list-bold, .thesis-author { font-weight: bold; }
+.talk-venues p {
+  text-transform: uppercase;
+  color: #b2aba1;
+  font-style: italic;
+  font-weight: bold;
+}
+span.paper-extra-links { color: #b2aba1; font-weight: normal; }
+span.paper-extra-links a { font-size: 0.8em; font-weight: normal; }
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  border: 1px solid #545b5e;
+  padding: 0.3em 0.5em;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+th { background-color: #26292b; }
+tr.noshow { display: none; }
+tr.highlight td { background-color: #202324; border-top: 2px solid #e8e6e3; font-weight: bold; }
+tr.bibtex td { background-color: #202324; border-bottom: 2px solid #736b5e; }
+p.infolinks { margin: 0.5em 0 0; padding: 0; }
+/* Year (3rd) and URL (6th) columns: fixed width of 5 characters, never shrunk or wrapped.
+   Only header and entry rows are targeted; BibTeX rows use a single colspan cell. */
+thead th:nth-child(3), thead th:nth-child(6),
+tr.entry td:nth-child(3), tr.entry td:nth-child(6) {
+  box-sizing: content-box;
+  width: 5ch;
+  min-width: 5ch;
+  max-width: 5ch;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}::selection { background-color: #004daa; color: #e8e6e3; }

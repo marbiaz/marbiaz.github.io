@@ -1,23 +1,27 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Research and Development</title>
-<!-- <style>
-  .empty-bottom {
-     margin-bottom: 10cm;
-  }
-</style> -->
+<meta charset="UTF-8">
+<base href="../" target="_top">
+<title>Marco Biazzini - Software</title>
+<link rel="stylesheet" href="sections/section.css">
 </head>
 <body>
+          <section class="post software">
+            <header>
+              <h2 class="post-title">Software</h2>
+            </header>
 
+            <div class="post-description">
+<p>My main research interests are:</p>
 
-<p>To support my research activity, I designed and developed several prototypes and tool sets.
 <ul>
 <li>Analysis of structural properties of Git repositories (GitWorks).</li>
 <li>A decentralized P2P service for user preferences elicitation (WUW).</li>
 <li>A P2P gossip-based framework for decentralized heuristics (P2POEM).</li>
 </ul>
-</p>
-<p></p>
+
+<p>To support my research activity, I designed and developed several prototypes and tool sets.</p>
 <div class="clear"> </div>
 
 <a name="git"></a>
@@ -37,6 +41,18 @@
 	<p>I designed and implemented gossip-based decentralized variants of several nature-inspired heuristics, such as Particle Swarm Optimization, or Differential Evolution.<br>
 	Part of the source code is freely available <a href="http://p2poem.sf.net" target="_blank">here</a>.
 	</p>
-
+            </div>
+          </section>
+<script>
+  // Tell the parent page how tall this section is, so the iframe fits its content.
+  (function () {
+    function send() {
+      parent.postMessage({ type: 'section-height', id: window.name, height: document.body.offsetHeight }, '*');
+    }
+    window.addEventListener('load', send);
+    window.addEventListener('resize', send);
+    if (window.ResizeObserver) { new ResizeObserver(send).observe(document.body); }
+  })();
+</script>
 </body>
 </html>

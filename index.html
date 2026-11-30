@@ -1,92 +1,67 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Marco Biazzini's Home Page</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta>
-<base href="http://marbiaz.github.io/"></base>
-<!-- <link rel="stylesheet" type="text/css" href="style.css" /> -->
-
-<!-- <script src="jquery.js"></script>
-    <script>
-    function GetURLParameter(sParam)
-    {
-      var sPageURL = window.location.search.substring(1);
-      var sURLVariables = sPageURL.split("&");
-      for (var i = 0; i < sURLVariables.length; i++)
-      {
-        var sParameterName = sURLVariables[i].split("=");
-        if (sParameterName[0] == sParam)
-        {
-            return sParameterName[1];
-        }
-      }
-      return "";
-    };
-
-    $(function()
-    {
-      var pinc = GetURLParameter("p");
-      if (pinc == "")
-      {
-        pinc = "home.html";
-      }
-      $("#content").load(pinc);
-    }
-    );
-    </script> -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Marco Biazzini's Homepage">
+  <title>Marco Biazzini - Homepage</title>
+  <link rel="stylesheet" href="homepage_files/pure-min.css">
+  <link rel="stylesheet" href="homepage_files/grids-responsive-min.css">
+  <link rel="stylesheet" href="homepage_files/main.css">
 </head>
+
 <body>
-<div id="wrap">
 
-<div id="header">
-<img size="50%" src="ComicMe.jpg" alt="image" />
-<div style="padding: 0 0 0 80px"><h1>Marco Biazzini, Ph.D.</h1><br/>
-<h2>Computer Scientist</h2></div>	
-</div>
+  <div id="layout" class="pure-g">
+    <div class="sidebar pure-u-1 pure-u-md-1-4">
+      <div class="header">
+        <img class="full-img" src="homepage_files/ComicMe.jpg" alt="">
+        <h1 class="brand-title">Marco Biazzini</h1>
+        <h3 class="brand-tagline">Ph.D.<br>Computer Scientist</h3>
+        <div class="pure-menu">
+          <ul class="pure-menu-list">
+            <li class="pure-menu-item">
+              <a href="index.html" class="pure-menu-link">Home</a>
+            </li>
+            <li class="pure-menu-item">
+              <a href="index.html#service" class="pure-menu-link">CV and past service</a>
+            </li>
+            <li class="pure-menu-item">
+              <a href="index.html#publications" class="pure-menu-link">Publications</a>
+            </li>
+            <li class="pure-menu-item">
+              <a href="index.html#software" class="pure-menu-link">R & D</a>
+            </li>
+            <li class="pure-menu-item">
+              <a href="index.html#contact" class="pure-menu-link">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
 
-<div id="menu">	
-<ul>
-<li><a href="index.html">Home</a></li>
-<li><a href="cv.html" target="_blank">CV &amp; activities</a></li>
-<li><a href="pubs.html" target="_blank">Publications</a></li>
-<li><a href="rd.html" target="_blank">R &amp; D</a></li>
-<li><a href="http://scholar.google.fr/citations?user=ZtKHMeMAAAAJ&hl=en" target="_blank">Me@GoogleScholar</a></li>
-<li><a href="jobs.html" target="_blank">Past Jobs</a></li>
-<li><a href="dev.html" target="_blank">My OpenSource Code</a></li>
-</ul>
-</div>
+    <div class="content pure-u-1 pure-u-md-3-4">
+      <div>
 
-<p>I am a development engineer at <A href="http://www.amadeus.com" target="_blank">Amadeus S.A.S. - Sophia Antipolis</a>, France.</p>
-<p> My job is to coordinate a team of developers and analysts who develop innovative AI-based products for the travel industry. </p>
+        <iframe id="home" name="home" src="sections/home.html" title="Home" scrolling="no"></iframe>
+        <iframe id="service" name="service" src="sections/service.html" title="Academic and Other Services" scrolling="no"></iframe>
+        <iframe id="publications" name="publications" src="sections/publications.html" title="Selected Publications" scrolling="no"></iframe>
+        <iframe id="software" name="software" src="sections/software.html" title="Software" scrolling="no"></iframe>
+        <iframe id="contact" name="contact" src="sections/contact.html" title="Contact" scrolling="no"></iframe>
+        
+        <script>
+          // Resize each section iframe to fit the height reported by its content.
+          window.addEventListener('message', function (e) {
+            var d = e.data;
+            if (!d || d.type !== 'section-height') return;
+            var f = document.getElementById(d.id);
+            if (f && f.contentWindow === e.source) { f.style.height = d.height + 'px'; }
+          });
+        </script>
+      </div>
+    </div>
+  </div>
 
-<div class="clear"> </div>
-
-	<p>Previously. as a researcher, I've always pursued novel directions by combining the theoretical work with the development of ad-hoc software prototypes
-	and experimental toolsets.</p>
-
-      <p>My main interests are:</p>
-
-	 <ul>
-
-	  <li>Empirical analysis of Git-based software repositories (see  more <a href="index.html?p=rd.html#git">here</a>).</li>
-	<li>P2P algorithms for user preferences elicitation (see more <a href="index.html?p=rd.html#wuw">here</a>).</li>
-	  <li>P2P evolutionary function optimization algorithms (see more <a href="index.html?p=rd.html#p2poem">here</a>).</li>
-	</ul>
-
-
-<div id="content"></div>
-
-<div class="clear"> </div>
-<div id="footer">
-
-<div class="left">
-Copyright &copy; 2014 by <a href="#">Marco Biazzini (marbiaz[AT]gmail[DOT]com)</a>
-</div>
-
-<div class="clear"> </div>
-
-</div>
-
-</div>
 </body>
-</html>
 
+</html>
